@@ -1,0 +1,65 @@
+<!-- Homepage -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+    <h1>mywebsite</h1>
+    <nav>
+        <a href="index.html">home</a>
+        <a href="about.html">about</a>
+        <a href="contact.html">contact</a>
+    </nav>
+    <div>
+        <button onclick="goLogin()">login</button>
+        <button onclick="goSignup()">signup</button>
+    </div>
+</header>
+
+<!-- IMAGE SLIDER -->
+<section class="slider">
+    <!-- Slides -->
+    <div class="slide active">slide 1</div>
+    <div class="slide">slide 2</div>
+    <div class="slide">slide 3</div>
+    <div class="slide">slide 4</div>
+
+    <!-- Buttons -->
+    <button onclick="prevSlide()">❮</button>
+    <button onclick="nextSlide()">❯</button>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="card">feature 1</div>
+    <div class="card">feature 2</div>
+    <div class="card">feature 3</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div>
+        <h2>mywebsite</h2>
+        <p>simple frontend project</p>
+    </div>
+
+    <div>
+        <h3>links</h3>
+        <a href="index.html">home</a><br>
+        <a href="about.html">about</a>
+    </div>
+
+    <div>
+        <h3>contact</h3>
+        <p>email@test.com</p>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
