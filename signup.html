@@ -6,10 +6,7 @@
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="navbar">
-    <h1>mywebsite</h1>
-</header>
+    <div id="layout"></div>
 
 <!-- SIGNUP FORM -->
 <form onsubmit="return validateSignup()">
@@ -29,16 +26,16 @@
     <!-- confirm password -->
     <input type="password" id="confirmPassword" placeholder="confirm password" required>
 
-    <!-- profile image (MANDATORY) -->
-    <input type="file" id="profileImage" accept="image/*" required>
+    <!-- profile image upload -->
+<input type="file"id="profileImage"accept="image/*"required onchange="previewImage(event)">
+
+    <!-- preview image -->
+<img id="preview"
+     src="images/profiles/default.png"
+     width="150">
 
     <button type="submit">signup</button>
 </form>
-
-<!-- FOOTER -->
-<footer class="footer">
-    <p>© 2026</p>
-</footer>
 
 <script src="js/script.js"></script>
 </body>

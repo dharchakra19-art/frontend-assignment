@@ -1,174 +1,247 @@
-// current slide index
+// CURRENT SLIDE INDEX
 let currentSlide = 0;
 
-// get all slides
+// GET ALL SLIDES
 let slides = [];
 
-// PAGE LOAD 
+
+// PAGE LOAD
 window.onload = function () {
 
-    // initialize slider (only if slider exists)
+    // LOAD SLIDER
     slides = document.querySelectorAll(".slide");
 
     if (slides.length > 0) {
+
         showSlide(currentSlide);
-        setInterval(nextSlide, 3000); // auto slide every 3 sec
+
+        // auto slide every 3 seconds
+        setInterval(nextSlide, 3000);
     }
 
-    // load profile data if profile page
+    // LOAD PROFILE
     loadProfile();
+
+    // LOAD LAYOUT
+    fetch("./components/layout.html")
+        .then(response => response.text())
+        .then(data => {
+
+            let layout = document.getElementById("layout");
+
+            if (layout) {
+                layout.innerHTML = data;
+            }
+
+        })
+        .catch(error => {
+
+            console.log("layout error:", error);
+
+        });
 };
 
 
-//SLIDER FUNCTIONS 
-
-// show current slide
+// SHOW CURRENT SLIDE
 function showSlide(index) {
-    slides.forEach(slide => slide.classList.remove("active"));
+
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
     slides[index].classList.add("active");
 }
 
-// next slide
+
+// NEXT SLIDE
 function nextSlide() {
+
     if (slides.length === 0) return;
 
     currentSlide = (currentSlide + 1) % slides.length;
+
     showSlide(currentSlide);
 }
 
-// previous slide 
 
+// PREVIOUS SLIDE
 function prevSlide() {
+
     if (slides.length === 0) return;
 
     currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+
     showSlide(currentSlide);
 }
 
 
-//  LOGIN VALIDATION 
+// LOGIN VALIDATION
 function validateLogin() {
 
-    // get input values
+    // GET INPUT VALUES
     let email = document.getElementById("loginEmail").value;
     let password = document.getElementById("loginPassword").value;
 
-    // check empty
-
+    // CHECK EMPTY
     if (email === "" || password === "") {
+
         alert("all fields are required");
+
         return false;
     }
 
-    // simple success
-
+    // SUCCESS
     alert("login successful");
+
     return true;
 }
 
 
-//  SIGNUP VALIDATION 
+// SIGNUP VALIDATION
 function validateSignup() {
 
-    // get values
-
+    // GET VALUES
     let name = document.getElementById("name").value;
     let email = document.getElementById("email").value;
     let phone = document.getElementById("phone").value;
+
+    // EMAIL VALIDATION
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+
+        alert("enter valid email address");
+
+        return false;
+    }
+
+    // PHONE VALIDATION
+    let phonePattern = /^[0-9]{10}$/;
+
+    if (!phonePattern.test(phone)) {
+
+        alert("phone number must contain exactly 10 digits");
+
+        return false;
+    }
+
     let pass = document.getElementById("password").value;
     let confirm = document.getElementById("confirmPassword").value;
 
-    // get profile image
-
+    // GET PROFILE IMAGE
     let imageInput = document.getElementById("profileImage");
     let file = imageInput.files[0];
 
-    // check image required
-
+    // CHECK IMAGE REQUIRED
     if (!file) {
+
         alert("profile image is required");
+
         return false;
     }
 
-    // password match
-
+    // PASSWORD MATCH
     if (pass !== confirm) {
+
         alert("password mismatch");
+
         return false;
     }
 
-    // password pattern (6 chars, 1 capital, 1 number, 1 special char)
+    // PASSWORD PATTERN
     let pattern = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[@$!%*?&]).{6,}$/;
 
     if (!pattern.test(pass)) {
+
         alert("password must contain capital, number, special character");
+
         return false;
     }
 
-    // store user data
-
+    // STORE USER DATA
     localStorage.setItem("name", name);
     localStorage.setItem("email", email);
     localStorage.setItem("phone", phone);
 
-    // convert image to base64 and store
-
+    // CONVERT IMAGE TO BASE64
     let reader = new FileReader();
 
     reader.onload = function () {
 
-        // store image
+        // STORE IMAGE
         localStorage.setItem("profileImage", reader.result);
 
-        // redirect to profile page
+        // REDIRECT
         window.location.href = "profile.html";
     };
 
     reader.readAsDataURL(file);
 
-    return false; 
-     // prevent form submit
+    return false;
 }
 
 
-// LOAD PROFILE 
+// LOAD PROFILE
 function loadProfile() {
 
-    // check if profile elements exist
+    // CHECK PROFILE PAGE
     let profilePic = document.getElementById("profilePic");
 
     if (!profilePic) return;
 
-    // get stored data
+    // GET STORED DATA
     let img = localStorage.getItem("profileImage");
     let name = localStorage.getItem("name");
     let email = localStorage.getItem("email");
     let phone = localStorage.getItem("phone");
 
-    // default image fallback
+    // DEFAULT IMAGE
     if (!img) {
+
         img = "images/profiles/default.png";
     }
 
-    // set image
+    // SET IMAGE
     profilePic.src = img;
 
-    // set text values
-    if (name) document.getElementById("pname").innerText = "name: " + name;
-    if (email) document.getElementById("pemail").innerText = "email: " + email;
-    if (phone) document.getElementById("pphone").innerText = "phone: " + phone;
+    // SET TEXT
+    if (name) {
+        document.getElementById("pname").innerText = "name: " + name;
+    }
+
+    if (email) {
+        document.getElementById("pemail").innerText = "email: " + email;
+    }
+
+    if (phone) {
+        document.getElementById("pphone").innerText = "phone: " + phone;
+    }
+}
+
+
+// IMAGE PREVIEW
+function previewImage(event) {
+
+    // GET PREVIEW IMAGE
+    let image = document.getElementById("preview");
+
+    // SHOW PREVIEW
+    image.src = URL.createObjectURL(event.target.files[0]);
 }
 
 
 // NAVIGATION
 
-// go to login page
+// GO TO LOGIN PAGE
 function goLogin() {
+
     window.location.href = "login.html";
 }
 
-// go to signup page
+
+// GO TO SIGNUP PAGE
 function goSignup() {
+
     window.location.href = "signup.html";
 }
 
@@ -176,11 +249,11 @@ function goSignup() {
 // LOGOUT
 function logout() {
 
-    // clear storage (optional)
+    // CLEAR STORAGE
     localStorage.clear();
 
     alert("logged out successfully");
 
-    // redirect to home
+    // REDIRECT
     window.location.href = "index.html";
 }
